@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelo’s Word</title>
+<meta name="description" content="Stories written by Angelo, free for everyone to read.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✒️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+/* ===== Design tokens (light + dark) ===== */
+:root{--bg:#F3F5F2;--card:#fff;--ink:#16202E;--mute:#5E6877;--line:#DDE1E6;--acc:#2F4BD8;--onacc:#fff;--gold:#F0B03C;--sh:0 14px 34px -18px rgba(22,32,46,.35);--r:14px;--fs:1.2rem;
+--serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+[data-theme=dark]{--bg:#0E131B;--card:#161D29;--ink:#E8ECF2;--mute:#9AA5B5;--line:#263042;--acc:#93A5FF;--onacc:#0E131B;--sh:0 14px 34px -18px #000}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);transition:background .3s,color .3s;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{width:min(1100px,92%);margin:0 auto}main{flex:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;height:64px}
+.logo{font:700 1.45rem var(--serif);text-decoration:none;cursor:pointer;user-select:none;margin-right:auto}
+.logo i{font-style:normal;color:var(--acc)}
+nav{display:flex;gap:.4rem;align-items:center}
+nav a,.btn{border:1px solid transparent;border-radius:999px;padding:.5rem 1rem;text-decoration:none;background:none;cursor:pointer;font-weight:500;transition:.2s}
+nav a:hover{background:var(--card)}
+.btn{background:var(--card);border-color:var(--line)}.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.btn.pri:hover{filter:brightness(1.1)}
+.btn.dng{color:#C62828;border-color:#C6282855}[data-theme=dark] .btn.dng{color:#FF8A80}
+.btn.sm{padding:.3rem .75rem;font-size:.9rem}.btn:disabled{opacity:.5;cursor:wait}
+#burger{display:none}
+@media(max-width:700px){#burger{display:block}nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:1rem 4%;border-bottom:1px solid var(--line);display:none}nav.open{display:flex}}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc),var(--gold));z-index:50}
+/* hero */
+.hero{padding:clamp(2.5rem,8vw,6rem) 0 2rem}
+.hero h1{font:700 clamp(2.6rem,8vw,5.6rem)/1 var(--serif);letter-spacing:-.03em;margin:0 0 1rem;max-width:11ch}
+.hero p{font-size:1.2rem;color:var(--mute);max-width:46ch;margin:0 0 1.5rem}
+.search{width:min(460px,100%);padding:.85rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.6rem;padding:1rem 0 4rem}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.cv{aspect-ratio:16/10;background:linear-gradient(135deg,var(--acc),var(--gold));display:grid;place-items:center;font:700 4rem var(--serif);color:#fff;overflow:hidden}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cb{padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.cb h3{font:700 1.4rem/1.2 var(--serif);margin:0}.cb p{margin:0;color:var(--mute);flex:1}
+.meta{font-size:.85rem;color:var(--mute)}
+.card .btn{align-self:flex-start;margin-top:.4rem}
+.sk{height:330px;border-radius:var(--r);background:linear-gradient(100deg,var(--card) 30%,var(--line) 50%,var(--card) 70%) 0/300% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-100% 0}}
+.empty{text-align:center;padding:4rem 1rem;grid-column:1/-1;color:var(--mute)}.empty h2{font:700 2rem var(--serif);color:var(--ink);margin:.5rem 0}
+.empty .big{font-size:3.5rem}
+.notice{background:var(--card);border-left:5px solid var(--gold);padding:1rem 1.2rem;border-radius:var(--r);margin:1rem 0;box-shadow:var(--sh)}
+/* reading */
+.read{width:min(720px,92%);margin:0 auto;padding:2rem 0 4rem}
+.read h1{font:700 clamp(2rem,6vw,3.4rem)/1.1 var(--serif);letter-spacing:-.02em;margin:1rem 0 .5rem}
+.read .hd{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.read>img.cover{width:100%;border-radius:var(--r);margin-bottom:1.5rem;box-shadow:var(--sh)}
+.prose{font:var(--fs)/1.8 var(--serif);overflow-wrap:anywhere}
+.prose img{max-width:100%;height:auto;border-radius:10px;margin:1rem 0}
+.prose blockquote{margin:1.2rem 0;padding:.2rem 1.2rem;border-left:4px solid var(--gold);color:var(--mute);font-style:italic}
+.prose h1,.prose h2,.prose h3{font-family:var(--serif);line-height:1.2}
+/* admin */
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:1.2rem;margin-bottom:1.2rem}
+.row{display:flex;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.row:last-child{border:0}
+.row .t{flex:1;min-width:200px}.row b{font-family:var(--serif);font-size:1.15rem}
+.pill{font-size:.8rem;padding:.1rem .6rem;border-radius:99px;background:var(--line)}.pill.on{background:#2E7D3233;color:#2E7D32}[data-theme=dark] .pill.on{color:#81C784}
+.acts{display:flex;gap:.4rem;flex-wrap:wrap}
+.fld{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}.fld label{font-weight:600;font-size:.9rem}
+.in{padding:.7rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+.tb{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem;border:1px solid var(--line);border-radius:10px 10px 0 0;background:var(--bg);position:sticky;top:64px;z-index:5}
+.tb button,.tb select,.tb label.cl{height:34px;min-width:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer;padding:0 .5rem;display:inline-flex;align-items:center}
+.tb button:hover{border-color:var(--acc)}.tb input[type=color]{width:24px;height:24px;border:0;padding:0;background:none;margin-left:4px;cursor:pointer}
+#ed{min-height:60vh;padding:1.5rem;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--card);outline:0;font:1.15rem/1.8 var(--serif)}
+#ed:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+#ed img{max-width:100%;height:auto}#ed blockquote{border-left:4px solid var(--gold);margin:1rem 0;padding-left:1rem;color:var(--mute)}
+.cvp{position:relative;max-width:420px;aspect-ratio:16/10;border:2px dashed var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center;color:var(--mute);text-align:center}
+.cvp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* dialogs + toasts */
+dialog{border:0;border-radius:18px;padding:1.6rem;width:min(440px,92%);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px #000a}
+dialog::backdrop{background:#0b1020aa;backdrop-filter:blur(4px)}dialog[open]{animation:pop .25s}
+dialog.big{width:min(780px,94%);max-height:90vh;overflow:auto}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+dialog h2{font:700 1.6rem var(--serif);margin:0 0 .5rem}.err{color:#C62828;min-height:1.4em;font-weight:500}[data-theme=dark] .err{color:#FF8A80}
+#toasts{position:fixed;bottom:1rem;right:1rem;z-index:99;display:flex;flex-direction:column;gap:.5rem}
+.toast{background:var(--ink);color:var(--bg);padding:.75rem 1.1rem;border-radius:12px;box-shadow:var(--sh);animation:pop .25s;max-width:320px}.toast.bad{background:#C62828;color:#fff}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mute);text-align:center}
+.fade{animation:fd .35s}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 2rem}.hero h1{max-width:12ch}
+.hero:after{content:"";display:block;width:90px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--gold));margin-top:2rem}
+.grid{gap:1.8rem;padding:1.5rem 0 4rem}
+.cv{aspect-ratio:3/2}.cv img{transition:transform .6s}.card:hover .cv img{transform:scale(1.05)}
+.cb p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.feat{grid-column:1/-1;flex-direction:row}.card.feat .cv{flex:1.2;aspect-ratio:auto;min-height:340px}
+.card.feat .cb{flex:1;padding:2.2rem;justify-content:center;gap:.8rem}.card.feat h3{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1}
+.badge{align-self:flex-start;background:var(--gold);color:#16202E;font-weight:600;font-size:.8rem;padding:.15rem .7rem;border-radius:99px}
+@media(max-width:760px){.card.feat{flex-direction:column}.card.feat .cv{min-height:0;aspect-ratio:3/2}.card.feat .cb{padding:1.2rem}}
+.th{width:64px;height:64px;border-radius:10px;object-fit:cover;background:linear-gradient(135deg,var(--acc),var(--gold));flex:none;display:grid;place-items:center;color:#fff;font:700 1.6rem var(--serif);overflow:hidden}
+.stat{padding:1rem 1.3rem;border-radius:var(--r);margin:1rem 0;background:var(--card);border-left:6px solid var(--gold);box-shadow:var(--sh)}.stat.ok{border-color:#2E7D32}.steps{margin:.5rem 0 0;padding-left:1.2rem;line-height:1.8}
+.read{padding-top:2.5rem}.prose p{margin:0 0 1.1em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<header><div class="wrap bar">
+  <a class="logo" id="logo" href="#/" aria-label="Angelo’s Word, home">Angelo’s <i>Word</i></a>
+  <button class="btn" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Main"><a href="#/">Stories</a><span id="adminNav"></span><button class="btn" id="theme" aria-label="Switch light or dark mode">🌓</button></nav>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="wrap">© <span id="yr"></span> Angelo’s Word. Every story written by Angelo.</div></footer>
+
+<dialog id="login"><form method="dialog" id="lf" autocomplete="off">
+  <h2>Welcome to Angelo’s Word.</h2><p>Enter the administrator password.</p>
+  <div class="fld"><input class="in" type="password" id="pw" aria-label="Administrator password" required autocomplete="current-password"></div>
+  <div class="err" id="lerr" role="alert"></div>
+  <div class="acts"><button class="btn pri" id="lgo">Unlock</button><button class="btn" type="button" id="lcancel">Cancel</button></div>
+</form></dialog>
+<dialog id="dlg"></dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script type="application/json" id="seed">[]</script>
+<script>
+/* ============================================================================
+   HOW THIS SITE WORKS (HTML only, no server):
+   - Published stories are stored INSIDE this file (the #seed block), so every visitor sees them.
+   - Angelo writes and edits in admin mode. Drafts and edits are kept in his browser (IndexedDB).
+   - "Publish to website" downloads a new index.html with the published stories built in.
+     Upload that file to the host to update the live site. Only whoever uploads the file can change the site.
+   - The password is stored only as a SHA-256 hash. It guards the editor; it is not server security.
+   ============================================================================ */
+const PW_HASH = 'ce4159df4fa595582db6397343cfb3853668edd0ab8fca86cf180459065fdb0a';
+/* LIVE MODE (instant publishing): open the site and go to #/setup, it fills these in for you. */
+const SUPABASE_URL = 'PASTE_URL', SUPABASE_ANON_KEY = 'PASTE_KEY', ADMIN_EMAIL = 'PASTE_EMAIL';
+const live = !SUPABASE_URL.startsWith('PASTE') && !SUPABASE_ANON_KEY.startsWith('PASTE') && !ADMIN_EMAIL.startsWith('PASTE') && !!window.supabase;
+const sb = live ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let LIVE = [];
+const $ = (s, r = document) => r.querySelector(s);
+const SEED = (() => { try { return JSON.parse($('#seed').textContent || '[]'); } catch (e) { return []; } })();
+let admin = !live && sessionStorage.getItem('aw-admin') === '1', work = [], q = '';
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = h => DOMPurify.sanitize(h || '', {FORBID_TAGS:['script','iframe','style','form','object','embed'], FORBID_ATTR:['onerror','onload']});
+const fmt = d => d ? new Date(d).toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'}) : 'Draft';
+const mins = h => Math.max(1, Math.ceil((new DOMParser().parseFromString(h || '', 'text/html').body.textContent.trim().split(/\s+/).length) / 200));
+const byNew = (a, b) => new Date(b.published_at || b.created_at || 0) - new Date(a.published_at || a.created_at || 0);
+function toast(m, bad) { const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = m; $('#toasts').append(t); setTimeout(() => t.remove(), 4500); }
+function show(html) { $('#app').innerHTML = `<div class="fade">${html}</div>`; window.scrollTo(0, 0); }
+function ask(title, body, okText, danger) {
+  return new Promise(res => { const d = $('#dlg'); d.className = '';
+    d.innerHTML = `<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="acts"><button class="btn ${danger ? 'dng' : 'pri'}" id="ok">${esc(okText)}</button><button class="btn" id="no">Cancel</button></div>`;
+    d.showModal(); $('#ok', d).onclick = () => { d.close(); res(true); }; $('#no', d).onclick = () => { d.close(); res(false); }; d.onclose = () => res(false); });
+}
+const base = () => live ? LIVE : SEED;
+const visible = () => (admin ? work : base()).filter(s => s.published).sort(byNew);
+
+/* ---------- local working copy (IndexedDB) ---------- */
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('angelos-word', 1); r.onupgradeneeded = () => r.result.createObjectStore('s', {keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('s', m), r = f(t.objectStore('s')); t.oncomplete = () => res(r.result); t.onerror = () => rej(t.error); }); };
+const dbAll = live ? async () => { const { data, error } = await sb.from('stories').select('*').order('created_at', {ascending:false}); if (error) { toast('Could not load stories: ' + error.message, true); return []; } return data; } : () => tx('readonly', s => s.getAll());
+const dbPut = live ? async o => { const { error } = await sb.from('stories').upsert(o); if (error) throw error; } : o => tx('readwrite', s => s.put(o));
+const dbDel = live ? async id => { const { error } = await sb.from('stories').delete().eq('id', id); if (error) throw error; } : id => tx('readwrite', s => s.delete(id));
+addEventListener('unhandledrejection', e => toast('Something went wrong: ' + (e.reason?.message || e.reason), true));
+async function loadWork() { work = await dbAll(); if (!work.length && SEED.length) { for (const s of SEED) await dbPut(s); work = await dbAll(); } }
+
+/* ---------- theme + menu ---------- */
+const th = localStorage.getItem('aw-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+document.documentElement.dataset.theme = th;
+$('#theme').onclick = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('aw-theme', n); } catch (e) {} };
+$('#burger').onclick = e => { const o = $('#nav').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
+$('#nav').onclick = e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', false); } };
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- secret admin login: Ctrl+Shift (or tap the logo 5 times on phones) ---------- */
+function openLogin() { if (admin) { location.hash = '#/admin'; return; } $('#lerr').textContent = ''; $('#pw').value = ''; $('#login').showModal(); $('#pw').focus(); }
+document.addEventListener('keydown', e => { if (!e.repeat && e.ctrlKey && e.shiftKey && (e.key === 'Shift' || e.key === 'Control')) openLogin(); });
+let taps = 0, tt; $('#logo').addEventListener('click', () => { taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500); if (taps >= 5) { taps = 0; openLogin(); } });
+$('#lcancel').onclick = () => $('#login').close();
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); const err = $('#lerr'); err.textContent = '';
+  if (!live && !crypto.subtle) { err.textContent = 'Open the site over https (your host) to use admin mode.'; return; }
+  const h = live ? null : [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode($('#pw').value)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (live ? !(await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: $('#pw').value })).data.session : h !== PW_HASH) { err.textContent = 'That password is not correct. Please try again.'; $('#pw').select(); return; }
+  admin = true; sessionStorage.setItem('aw-admin', '1'); await loadWork(); $('#login').close(); toast('Welcome back, Angelo!'); location.hash = '#/admin'; route();
+};
+function navAdmin() { $('#adminNav').innerHTML = admin ? `<a href="#/admin">Dashboard</a><button class="btn" id="out">Log out</button>` : ''; const o = $('#out'); if (o) o.onclick = () => { if (live) sb.auth.signOut(); admin = false; sessionStorage.removeItem('aw-admin'); toast('Logged out.'); location.hash = '#/'; route(); }; }
+
+/* ---------- router ---------- */
+async function route() {
+  $('#prog').style.width = '0'; navAdmin();
+  const [, a, id] = location.hash.split('/');
+  if (a === 'admin' || a === 'edit') { if (!admin) { show(notFound()); return; } return a === 'admin' ? dash() : editor(id); }
+  if (a === 'setup') return setup();
+  if (a === 'story') return story(id);
+  if (!a) return home();
+  show(notFound());
+}
+function notFound() { return `<div class="wrap empty"><div class="big">🕯️</div><h2>This page wandered off.</h2><p>The page you’re looking for doesn’t exist, or the story is no longer published.</p><a class="btn pri" href="#/">Back to Stories</a></div>`; }
+
+/* ---------- home ---------- */
+function home() {
+  document.title = 'Angelo’s Word';
+  show(`<div class="wrap"><section class="hero"><h1>Angelo’s Word</h1><p>Welcome. Pull up a chair and read the stories Angelo has written, newest first.</p>
+  <input class="search" id="q" type="search" placeholder="Search stories" aria-label="Search stories" value="${esc(q)}"></section><div class="grid" id="grid"></div></div>`);
+  $('#q').oninput = e => { q = e.target.value; cards(); }; cards();
+}
+function cards() {
+  const g = $('#grid'); if (!g) return; const s = q.trim().toLowerCase();
+  const list = visible().filter(x => (x.title + ' ' + x.excerpt).toLowerCase().includes(s));
+  g.innerHTML = list.length ? list.map((x, i) => `<article class="card${i === 0 && !s && list.length > 1 ? ' feat' : ''}"><a class="cv" href="#/story/${x.id}" tabindex="-1" aria-hidden="true">${x.cover_url ? `<img src="${esc(x.cover_url)}" alt="" loading="lazy">` : esc(x.title[0] || '✒')}</a>
+    <div class="cb">${i === 0 && !s && list.length > 1 ? '<span class="badge">Latest story</span>' : ''}<span class="meta">${fmt(x.published_at)} · ${mins(x.content)} min read</span><h3>${esc(x.title)}</h3><p>${esc(x.excerpt)}</p><a class="btn pri" href="#/story/${x.id}">Read Story</a></div></article>`).join('')
+    : `<div class="empty"><div class="big">📖</div><h2>${s ? 'No stories match your search.' : 'No stories yet.'}</h2><p>${s ? 'Try a different word.' : 'Angelo is writing. Check back soon.'}</p></div>`;
+}
+
+/* ---------- reading page ---------- */
+function story(id) {
+  const data = (admin ? work : base()).find(s => s.id === id && (s.published || admin)); if (!data) { show(notFound()); return; }
+  document.title = data.title + ' · Angelo’s Word';
+  show(`<article class="read"><a class="btn sm" href="#/">← Back to Stories</a><h1>${esc(data.title)}</h1>
+   <div class="hd"><span class="meta">${data.published ? fmt(data.published_at) : 'Draft preview'} · ${mins(data.content)} min read</span>
+   <span class="acts" role="group" aria-label="Text size"><button class="btn sm" id="fm" aria-label="Smaller text">A−</button><button class="btn sm" id="fp" aria-label="Larger text">A+</button></span></div>
+   ${data.cover_url ? `<img class="cover" src="${esc(data.cover_url)}" alt="">` : ''}<div class="prose">${clean(data.content)}</div>
+   <p style="margin-top:3rem"><a class="btn pri" href="#/">← Back to Stories</a></p></article>`);
+  let fs = parseFloat(localStorage.getItem('aw-fs')) || 1.2; const ap = () => { document.documentElement.style.setProperty('--fs', fs + 'rem'); try { localStorage.setItem('aw-fs', fs); } catch (e) {} };
+  ap(); $('#fm').onclick = () => { fs = Math.max(.9, fs - .1); ap(); }; $('#fp').onclick = () => { fs = Math.min(2, fs + .1); ap(); };
+}
+addEventListener('scroll', () => { if (!location.hash.startsWith('#/story')) { $('#prog').style.width = '0'; return; } const h = document.documentElement; $('#prog').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
+
+/* ---------- publish: download a new index.html with the published stories built in ---------- */
+function exportSite() {
+  const list = work.filter(s => s.published).sort(byNew), c = document.documentElement.cloneNode(true);
+  ['#app', '#toasts', '#adminNav', '#dlg', '#lerr'].forEach(s => c.querySelector(s).innerHTML = '');
+  c.querySelector('#prog').removeAttribute('style'); c.querySelector('#nav').className = ''; c.querySelector('#burger').setAttribute('aria-expanded', 'false');
+  c.removeAttribute('data-theme'); c.removeAttribute('style'); c.querySelector('title').textContent = 'Angelo’s Word';
+  c.querySelector('#seed').textContent = JSON.stringify(list).replace(/</g, '\\u003c');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + c.outerHTML], {type:'text/html'})); a.download = 'index.html'; a.click(); URL.revokeObjectURL(a.href);
+  toast(`Downloaded index.html with ${list.length} published ${list.length === 1 ? 'story' : 'stories'}. Upload it to your host to update the site.`);
+}
+
+/* ---------- admin dashboard ---------- */
+async function dash() {
+  work = await dbAll(); work.sort(byNew);
+  show(`<div class="wrap" style="padding:2rem 0 4rem"><div class="hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem"><h1 style="font:700 2.2rem var(--serif);margin:0">Your stories</h1><span class="acts"><a class="btn" href="#/edit/new">+ Add New Story</a>${live ? '' : '<button class="btn pri" id="ex">Publish to website</button>'}</span></div>
+  ${live ? '<div class="stat ok"><b>Live mode.</b> Every change is saved online and visible to everyone right away.</div>' : JSON.stringify(work.filter(s => s.published).sort(byNew)) !== JSON.stringify(SEED) ? `<div class="stat"><b>The live website is out of date.</b> Visitors can’t see your latest changes yet.<ol class="steps"><li>Click <b>Publish to website</b>. It downloads a new <code>index.html</code>.</li><li>Upload that file to your host to replace the old one (Netlify: open your site’s Deploys page and drag the file onto it).</li><li>Reload the site. This message disappears when the live site matches your stories.</li></ol><p style="margin:.6rem 0 0"><a href="#/setup"><b>Want stories to go live instantly? Set up live mode.</b></a></p></div>` : `<div class="stat ok"><b>The live website is up to date.</b> Visitors see all your published stories.</div>`}
+  <div class="panel" id="list">${work.length ? work.map(s => `<div class="row" data-id="${s.id}">${s.cover_url ? `<img class="th" src="${esc(s.cover_url)}" alt="">` : `<span class="th" aria-hidden="true">${esc(s.title[0] || '✒')}</span>`}<div class="t"><b>${esc(s.title)}</b><br><span class="meta">${fmt(s.published_at || s.created_at)}</span> <span class="pill ${s.published ? 'on' : ''}">${s.published ? 'Published' : 'Draft'}</span></div>
+    <div class="acts"><a class="btn sm" href="#/story/${s.id}">Preview</a><a class="btn sm" href="#/edit/${s.id}">Edit</a><button class="btn sm" data-a="pub">${s.published ? 'Unpublish' : 'Publish'}</button><button class="btn sm dng" data-a="del">Delete</button></div></div>`).join('')
+    : `<div class="empty"><div class="big">✍️</div><h2>Your first story starts here.</h2><a class="btn pri" href="#/edit/new">Add New Story</a></div>`}</div></div>`);
+  if ($('#ex')) $('#ex').onclick = exportSite;
+  $('#list').onclick = async e => { const b = e.target.closest('button[data-a]'); if (!b) return; const s = work.find(x => x.id === b.closest('.row').dataset.id);
+    if (b.dataset.a === 'del') { if (!await ask('Delete this story?', `“${s.title}” will be permanently deleted from this device. If it is already on the live website, it stays there until you upload a new index.html.`, 'Delete story', true)) return; await dbDel(s.id); toast('Story deleted.'); }
+    else { s.published = !s.published; if (s.published && !s.published_at) s.published_at = new Date().toISOString(); await dbPut(s); toast(s.published ? (live ? 'Published! Everyone can see it now.' : 'Marked as published. Click Publish to website to put it online.') : 'Unpublished.'); }
+    dash(); };
+}
+
+/* ---------- images: resize + compress, stored inside the story ---------- */
+async function uploadImage(file) {
+  if (!file.type.startsWith('image/')) throw new Error('Please choose an image file.');
+  const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
+  const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .78);
+}
+
+/* ---------- story editor ---------- */
+const FONTS = ['Georgia','Fraunces','Instrument Sans','Arial','Times New Roman','Courier New','Trebuchet MS','Verdana'];
+async function editor(id) {
+  let s = { id: crypto.randomUUID(), title:'', excerpt:'', cover_url:'', content:'', published:false, published_at:null, created_at:new Date().toISOString() };
+  const isNew = id === 'new';
+  if (!isNew) { const f = (await dbAll()).find(x => x.id === id); if (!f) { show(notFound()); return; } s = f; }
+  const btn = (c, t, l, v = '') => `<button type="button" data-c="${c}" data-v="${v}" title="${l}" aria-label="${l}">${t}</button>`;
+  show(`<div class="wrap" style="padding:2rem 0 4rem"><h1 style="font:700 2rem var(--serif);margin:0 0 1rem">${isNew ? 'New story' : 'Edit story'}</h1>
+  <div class="fld"><label for="t">Title</label><input class="in" id="t" value="${esc(s.title)}" maxlength="150"></div>
+  <div class="fld"><label for="x">Short description</label><textarea class="in" id="x" rows="2" maxlength="300">${esc(s.excerpt)}</textarea></div>
+  <div class="fld"><label>Cover image</label><div class="cvp" id="cvp"></div><div class="acts"><label class="btn sm" for="cf" tabindex="0" id="cfl">Upload cover</label><input type="file" id="cf" accept="image/*" hidden><button class="btn sm dng" id="cr" type="button">Remove cover</button></div></div>
+  <div class="fld"><label>Story</label><div><div class="tb" role="toolbar" aria-label="Formatting">
+   <select id="ff" aria-label="Font family"><option value="">Font</option>${FONTS.map(f => `<option>${f}</option>`).join('')}</select>
+   <select id="fz" aria-label="Font size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">X-Large</option><option value="7">Huge</option></select>
+   ${btn('bold','<b>B</b>','Bold')}${btn('italic','<i>I</i>','Italic')}${btn('underline','<u>U</u>','Underline')}
+   <label class="cl" title="Text color">A<input type="color" id="fc" value="#c62828" aria-label="Text color"></label><label class="cl" title="Highlight color">🖍<input type="color" id="hc" value="#fff176" aria-label="Highlight color"></label>
+   ${btn('justifyLeft','⯇','Align left')}${btn('justifyCenter','≡','Align center')}${btn('justifyRight','⯈','Align right')}${btn('justifyFull','☰','Justify')}
+   ${btn('formatBlock','H1','Heading 1','h1')}${btn('formatBlock','H2','Heading 2','h2')}${btn('formatBlock','H3','Heading 3','h3')}
+   ${btn('insertOrderedList','1.','Numbered list')}${btn('insertUnorderedList','•','Bullet list')}${btn('formatBlock','❝','Blockquote','blockquote')}
+   <label class="cl" tabindex="0" title="Insert image" id="ii">🖼<input type="file" id="if" accept="image/*" hidden></label>
+   ${btn('undo','↶','Undo')}${btn('redo','↷','Redo')}${btn('clear','Tx','Clear formatting')}</div>
+  <div id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Story text">${clean(s.content)}</div></div></div>
+  <div class="acts" style="position:sticky;bottom:0;padding:.8rem 0;background:var(--bg)"><button class="btn pri" id="sv">Save changes</button><button class="btn" id="pb">${s.published ? 'Unpublish' : 'Publish'}</button><button class="btn" id="pv" type="button">Preview</button><a class="btn" href="#/admin">Cancel</a></div></div>`);
+  const ed = $('#ed'); let range = null, cover = s.cover_url || '';
+  document.execCommand('styleWithCSS', false, true); document.execCommand('defaultParagraphSeparator', false, 'p');
+  document.addEventListener('selectionchange', () => { const sel = getSelection(); if (sel.rangeCount && ed.contains(sel.anchorNode)) range = sel.getRangeAt(0); });
+  const run = (c, v) => { ed.focus(); if (range) { const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range); }
+    if (c === 'clear') { document.execCommand('removeFormat'); document.execCommand('formatBlock', false, 'p'); } else document.execCommand(c, false, v || null); };
+  $('.tb').onmousedown = e => { if (e.target.closest('button')) e.preventDefault(); };
+  $('.tb').onclick = e => { const b = e.target.closest('button[data-c]'); if (b) run(b.dataset.c, b.dataset.v); };
+  $('#ff').onchange = e => { if (e.target.value) run('fontName', e.target.value); e.target.selectedIndex = 0; };
+  $('#fz').onchange = e => { if (e.target.value) run('fontSize', e.target.value); e.target.selectedIndex = 0; };
+  $('#fc').onchange = e => run('foreColor', e.target.value); $('#hc').onchange = e => run('hiliteColor', e.target.value);
+  $('#ii').onkeydown = e => { if (e.key === 'Enter') $('#if').click(); }; $('#cfl').onkeydown = e => { if (e.key === 'Enter') $('#cf').click(); };
+  const paintCover = () => { $('#cvp').innerHTML = cover ? `<img src="${esc(cover)}" alt="Cover preview">` : 'No cover yet.<br>Upload an image to show on the story card.'; $('#cr').hidden = !cover; }; paintCover();
+  $('#cf').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { cover = await uploadImage(f); paintCover(); toast('Cover ready.'); } catch (x) { toast('Image failed: ' + x.message, true); } e.target.value = ''; };
+  $('#cr').onclick = () => { cover = ''; paintCover(); };
+  $('#if').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { run('insertImage', await uploadImage(f)); toast('Image inserted.'); } catch (x) { toast('Image failed: ' + x.message, true); } e.target.value = ''; };
+  ed.addEventListener('paste', e => { e.preventDefault(); const h = e.clipboardData.getData('text/html'), t = e.clipboardData.getData('text/plain'); document.execCommand(h ? 'insertHTML' : 'insertText', false, h ? clean(h) : t); });
+  const collect = () => ({ title: $('#t').value.trim(), excerpt: $('#x').value.trim(), cover_url: cover || null, content: clean(ed.innerHTML) });
+  async function save(pub) { const d = collect(); if (!d.title) { toast('Please add a title first.', true); $('#t').focus(); return; }
+    const p = pub === undefined ? s.published : pub; Object.assign(s, d, { published: p, published_at: p ? (s.published_at || new Date().toISOString()) : s.published_at, updated_at: new Date().toISOString() });
+    try { await dbPut(s); work = await dbAll(); } catch (e) { return toast('Could not save on this device: ' + e.message, true); }
+    toast(pub === true ? (live ? 'Published! Everyone can see it now.' : 'Marked as published. Click Publish to website to put it online.') : pub === false ? 'Unpublished. Saved as draft.' : 'Changes saved.');
+    if (isNew) location.hash = '#/edit/' + s.id; else $('#pb').textContent = s.published ? 'Unpublish' : 'Publish'; }
+  $('#sv').onclick = () => save(); $('#pb').onclick = () => save(!s.published);
+  $('#pv').onclick = () => { const d = collect(), m = $('#dlg'); m.className = 'big'; m.innerHTML = `<div class="acts" style="justify-content:space-between"><b>Preview</b><button class="btn sm" id="pc">Close</button></div><div class="read" style="padding:1rem 0"><h1>${esc(d.title || 'Untitled')}</h1><p class="meta">${mins(d.content)} min read</p>${d.cover_url ? `<img class="cover" style="width:100%;border-radius:14px" src="${esc(d.cover_url)}" alt="">` : ''}<div class="prose">${d.content}</div></div>`; m.showModal(); $('#pc').onclick = () => m.close(); };
+}
+
+/* ---------- live mode setup guide: builds a ready-to-upload file, no code editing ---------- */
+function setup() {
+  const sql = em => `create table if not exists public.stories (
+  id uuid primary key default gen_random_uuid(), title text not null, excerpt text not null default '', cover_url text,
+  content text not null default '', published boolean not null default false, published_at timestamptz,
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce(lower(auth.jwt() ->> 'email') = '${em.trim().toLowerCase().replace(/'/g, '')}', false) $$;
+alter table public.stories enable row level security;
+drop policy if exists "Anyone reads published stories" on public.stories;
+drop policy if exists "Admin manages stories" on public.stories;
+create policy "Anyone reads published stories" on public.stories for select to anon, authenticated using (published = true);
+create policy "Admin manages stories" on public.stories for all to authenticated using (public.is_admin()) with check (public.is_admin());`;
+  show(`<div class="read" style="width:min(820px,92%)"><h1>Live mode setup</h1><p class="meta">Do this once. After that, every story Angelo publishes shows for everyone instantly.</p>
+  <ol style="line-height:2.1"><li>Sign up free at <b>supabase.com</b> and click <b>New project</b>.</li>
+  <li>Open <b>Authentication, Users, Add user</b>. Enter Angelo’s email and the administrator password, and tick <b>Auto Confirm User</b>. Then open <b>Sign In / Providers</b> and turn off “Allow new users to sign up”.</li>
+  <li>Angelo’s email: <input class="in" id="se" type="email" placeholder="angelo@example.com" style="max-width:320px;display:inline-block"><br>Click <b>Copy SQL</b>, open <b>SQL Editor, New query</b> in Supabase, paste, and click <b>Run</b>. <button class="btn sm pri" id="sc">Copy SQL</button></li>
+  <li>Open <b>Project Settings, API</b> in Supabase. Paste the <b>Project URL</b> and the <b>anon public</b> key (never the service_role key):<br><input class="in" id="su" placeholder="https://xxxx.supabase.co" style="margin:.3rem 0"><input class="in" id="sk" placeholder="anon public key"></li>
+  <li><button class="btn pri" id="sd">Download my live site file</button> Then upload it to your host to replace the old <code>index.html</code>. Done.</li></ol>
+  <pre class="panel" id="sq" style="white-space:pre-wrap;font-size:.8rem;overflow:auto;max-height:240px"></pre><a class="btn" href="#/">← Back to Stories</a></div>`);
+  const up = () => $('#sq').textContent = sql($('#se').value || 'angelo@example.com'); up(); $('#se').oninput = up;
+  $('#sc').onclick = async () => { if (!$('#se').value.includes('@')) { toast('Type Angelo’s email first.', true); return; } try { await navigator.clipboard.writeText($('#sq').textContent); toast('SQL copied. Paste it into Supabase.'); } catch (e) { toast('Copy failed. Select the text below and copy it.', true); } };
+  $('#sd').onclick = () => { const e = $('#se').value.trim().replace(/['\\]/g, ''), u = $('#su').value.trim().replace(/['\\]/g, ''), k = $('#sk').value.trim().replace(/['\\]/g, '');
+    if (!e.includes('@') || !u.startsWith('https://') || k.length < 20) { toast('Fill in the email, project URL and anon key first.', true); return; }
+    const c = document.documentElement.cloneNode(true); ['#app', '#toasts', '#adminNav', '#dlg', '#lerr'].forEach(x => c.querySelector(x).innerHTML = '');
+    c.querySelector('#prog').removeAttribute('style'); c.querySelector('#nav').className = ''; c.querySelector('#burger').setAttribute('aria-expanded', 'false'); c.removeAttribute('data-theme'); c.removeAttribute('style'); c.querySelector('title').textContent = 'Angelo’s Word';
+    const html = '<!DOCTYPE html>\n' + c.outerHTML.replace(/const SUPABASE_URL = '[^']*', SUPABASE_ANON_KEY = '[^']*', ADMIN_EMAIL = '[^']*';/, () => `const SUPABASE_URL = '${u}', SUPABASE_ANON_KEY = '${k}', ADMIN_EMAIL = '${e}';`);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type:'text/html'})); a.download = 'index.html'; a.click(); URL.revokeObjectURL(a.href); toast('Downloaded. Upload it to your host to turn on live mode.'); };
+}
+
+/* ---------- start ---------- */
+addEventListener('hashchange', route);
+(async () => {
+  if (live) { show('<div class="wrap"><div class="grid">' + '<div class="sk"></div>'.repeat(3) + '</div></div>');
+    const { data: { session } } = await sb.auth.getSession(); admin = !!session && (session.user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const { data } = await sb.from('stories').select('*').eq('published', true); LIVE = (data || []).sort(byNew); if (admin) await loadWork(); }
+  else if (admin) { try { await loadWork(); } catch (e) { admin = false; } }
+  route(); })();
+</script>
+</body>
+</html>
