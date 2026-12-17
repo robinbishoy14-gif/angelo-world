@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "publicStories": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+    },
+    "privateStories": {
+      ".read": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'",
+      ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+    },
+    "siteSettings": {
+      "public": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+      }
+    },
+    "versions": {
+      ".read": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'",
+      ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+    }
+  }
+}
