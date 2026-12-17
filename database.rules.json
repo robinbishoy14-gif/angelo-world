@@ -4,21 +4,21 @@
     ".write": false,
     "publicStories": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+      ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
     },
     "privateStories": {
-      ".read": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'",
-      ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+      ".read": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'",
+      ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
     },
     "siteSettings": {
       "public": {
         ".read": true,
-        ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+        ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
       }
     },
     "versions": {
-      ".read": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'",
-      ".write": "auth != null && auth.uid === 'REPLACE_WITH_ANGELO_FIREBASE_UID'"
+      ".read": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'",
+      ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
     }
   }
 }
