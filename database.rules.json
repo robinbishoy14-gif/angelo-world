@@ -4,21 +4,21 @@
     ".write": false,
     "publicStories": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
+      ".write": "auth != null && auth.uid == 'm6csvB6t3TcmYYkuKCGKrNsUFyF2'"
     },
     "privateStories": {
-      ".read": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'",
-      ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
+      ".read": "auth != null && auth.uid == 'm6csvB6t3TcmYYkuKCGKrNsUFyF2/'",
+      ".write": "auth != null && auth.uid == 'm6csvB6t3TcmYYkuKCGKrNsUFyF2/'"
     },
     "siteSettings": {
       "public": {
         ".read": true,
-        ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
+        ".write": "auth != null && auth.uid == 'm6csvB6t3TcmYYkuKCGKrNsUFyF2'"
       }
     },
     "versions": {
-      ".read": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'",
-      ".write": "auth != null && auth.uid === 'https://angelo-world-default-rtdb.firebaseio.com/'"
+      ".read": "auth != null && auth.uid == 'm6csvB6t3TcmYYkuKCGKrNsUFyF2'",
+      ".write": "auth != null && auth.uid == 'm6csvB6t3TcmYYkuKCGKrNsUFyF2'"
     }
   }
 }
